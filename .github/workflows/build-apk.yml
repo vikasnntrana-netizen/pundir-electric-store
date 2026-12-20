@@ -30,7 +30,10 @@ jobs:
 
       - name: Add Android platform
         run: npx cap add android
-
+        
+      - name: Copy Firebase config
+        run: mkdir -p android/app && cp google-services.json android/app/google-services.json
+     
       - name: Sync app
         run: npx cap sync android
 
