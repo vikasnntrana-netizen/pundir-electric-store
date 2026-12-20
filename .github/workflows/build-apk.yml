@@ -28,6 +28,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+
+      - name: Configure Android safe area
+        run: |
+          node -e "const fs=require('fs');const p='capacitor.config.json';const c=JSON.parse(fs.readFileSync(p));c.android={...c.android,adjustMarginsForEdgeToEdge:'force',backgroundColor:'#f3f6fb'};fs.writeFileSync(p,JSON.stringify(c,null,2));"
+
       - name: Add Android platform
         run: npx cap add android
         
@@ -36,6 +41,129 @@ jobs:
      
       - name: Sync app
         run: npx cap sync android
+
+
+      - name: Install native estimate printing
+        run: |
+          mkdir -p android/app/src/main/java/com/pundirelectric/store
+          cat > android/app/src/main/java/com/pundirelectric/store/MainActivity.java <<'JAVA'
+          package com.pundirelectric.store;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(EstimatePrinterPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          JAVA
+          cat > android/app/src/main/java/com/pundirelectric/store/EstimatePrinterPlugin.java <<'JAVA'
+          package com.pundirelectric.store;
+
+          import android.content.Context;
+          import android.os.Bundle;
+          import android.os.CancellationSignal;
+          import android.os.Handler;
+          import android.os.Looper;
+          import android.os.ParcelFileDescriptor;
+          import android.print.PageRange;
+          import android.print.PrintAttributes;
+          import android.print.PrintDocumentAdapter;
+          import android.print.PrintManager;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginCall;
+          import com.getcapacitor.PluginMethod;
+          import com.getcapacitor.annotation.CapacitorPlugin;
+          import java.util.concurrent.atomic.AtomicBoolean;
+
+          @CapacitorPlugin(name = "EstimatePrinter")
+          public class EstimatePrinterPlugin extends Plugin {
+              @PluginMethod
+              public void print(PluginCall call) {
+                  String html = call.getString("html");
+                  if (html == null || html.trim().isEmpty() || html.length() > 1000000) {
+                      call.reject("Invalid estimate document");
+                      return;
+                  }
+                  getActivity().runOnUiThread(() -> openPrintDialog(call, html));
+              }
+
+              private void openPrintDialog(PluginCall call, String html) {
+                  PrintManager manager = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
+                  if (manager == null) {
+                      call.reject("Print service is unavailable");
+                      return;
+                  }
+                  final WebView view = new WebView(getActivity());
+                  view.getSettings().setJavaScriptEnabled(false);
+                  view.getSettings().setAllowFileAccess(false);
+                  view.getSettings().setAllowContentAccess(false);
+                  view.getSettings().setBlockNetworkLoads(true);
+
+                  AtomicBoolean started = new AtomicBoolean(false);
+                  Handler handler = new Handler(Looper.getMainLooper());
+                  Runnable timeout = () -> {
+                      if (started.compareAndSet(false, true)) {
+                          view.destroy();
+                          call.reject("Estimate loading timed out");
+                      }
+                  };
+                  handler.postDelayed(timeout, 15000);
+                  view.setWebViewClient(new WebViewClient() {
+                      @Override
+                      public void onPageFinished(WebView webView, String url) {
+                          if (!started.compareAndSet(false, true)) return;
+                          handler.removeCallbacks(timeout);
+                          try {
+                              String jobName = "Pundir Electric Store - Estimate";
+                              PrintDocumentAdapter nativeAdapter = webView.createPrintDocumentAdapter(jobName);
+                              PrintDocumentAdapter adapter = new PrintDocumentAdapter() {
+                                  @Override
+                                  public void onStart() { nativeAdapter.onStart(); }
+                                  @Override
+                                  public void onLayout(PrintAttributes oldAttributes, PrintAttributes newAttributes,
+                                          CancellationSignal signal, LayoutResultCallback callback, Bundle extras) {
+                                      nativeAdapter.onLayout(oldAttributes, newAttributes, signal, callback, extras);
+                                  }
+                                  @Override
+                                  public void onWrite(PageRange[] pages, ParcelFileDescriptor destination,
+                                          CancellationSignal signal, WriteResultCallback callback) {
+                                      nativeAdapter.onWrite(pages, destination, signal, callback);
+                                  }
+                                  @Override
+                                  public void onFinish() {
+                                      try { nativeAdapter.onFinish(); }
+                                      finally { webView.destroy(); }
+                                  }
+                              };
+                              manager.print(jobName, adapter, new PrintAttributes.Builder()
+                                      .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                                      .setColorMode(PrintAttributes.COLOR_MODE_MONOCHROME)
+                                      .build());
+                              call.resolve();
+                          } catch (Exception ex) {
+                              webView.destroy();
+                              call.reject("Cannot open print dialog", ex);
+                          }
+                      }
+                  });
+                  try {
+                      view.loadDataWithBaseURL(null, html, "text/html", "UTF-8", null);
+                  } catch (Exception ex) {
+                      if (started.compareAndSet(false, true)) {
+                          handler.removeCallbacks(timeout);
+                          view.destroy();
+                          call.reject("Cannot load estimate", ex);
+                      }
+                  }
+              }
+          }
+          JAVA
 
       - name: Build APK
         working-directory: android
@@ -46,3 +174,4 @@ jobs:
         with:
           name: pundir-electric-store-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+
