@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "864224873929",
+    "project_id": "pundir-electric-store",
+    "storage_bucket": "pundir-electric-store.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:864224873929:android:f07492f46eba947469ec18",
+        "android_client_info": {
+          "package_name": "com.pundirelectric.store"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBeeAl9O6AdZ_gs9LAYODwgoeqLKiRnTmY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
