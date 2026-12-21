@@ -52,11 +52,56 @@ header h1{font-size:clamp(17px,5vw,21px);line-height:1.15}
 .thermal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .thermal-actions .btn{white-space:normal;padding:9px}
 #thermalStatus{color:#334155;min-height:22px;overflow-wrap:anywhere;line-height:1.5}
+
+/* A persistent, compact cart summary and separate searchable admin catalogue. */
+.cart-sticky{position:sticky;top:0;z-index:10;display:flex;align-items:stretch;gap:8px;background:var(--bg);padding:8px 14px;margin:8px -14px;box-shadow:0 4px 8px #18396109}
+.cart-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;flex:1;min-width:0;background:var(--blue);color:white;border:0;border-radius:12px;padding:11px 12px;font:inherit}
+.cart-summary .cart-title{font-weight:800;font-size:14px;white-space:nowrap}
+.cart-summary .cart-count{font-size:11px;font-weight:600;opacity:.92}
+.cart-summary .cart-right{text-align:right;min-width:0}
+.cart-summary .cart-amount{font-weight:800;font-size:15px;overflow-wrap:anywhere}
+.cart-summary .cart-open{font-size:11px;opacity:.95;white-space:nowrap}
+#adminQuick{padding:8px;font-size:12px;flex:0 0 auto}
+.toolbar{margin-top:8px}
+#admin,#adminForm,#adminFormTitle,#categoryManage,#bill{scroll-margin-top:90px}
+.admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:18px 0 7px}
+.admin-section-head h3{margin:0;font-size:15px}
+.admin-section-head .chip{white-space:normal;font-size:12px}
+.admin-products{max-height:44vh;overflow-y:auto;overscroll-behavior:contain;border:1px solid #e1e8f0;border-radius:12px;padding:0 9px}
+.admin-item{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid #edf1f5}
+.admin-item:last-child{border-bottom:0}
+.admin-thumb{width:46px;height:46px;border:1px solid #edf1f5;border-radius:7px;flex:0 0 46px;object-fit:contain;background:#f4f7fb;display:grid;place-items:center;font-size:20px}
+.admin-item-info{flex:1;min-width:0;overflow-wrap:anywhere}
+.admin-item-info b{font-size:13px}
+.admin-item-actions{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
+.admin-item-actions .chip{font-size:12px;padding:6px 10px}
+#adminCategoryFilter{margin-top:0}
+.category-line{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:9px 0;border-bottom:1px solid #edf1f5}
+.category-line-info{flex:1;min-width:0;overflow-wrap:anywhere}
+.category-line-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.category-line-actions .chip{font-size:12px;padding:6px 9px}
+#renameModal .row{flex-wrap:wrap}
+#renameStatus,#categoryStatus{color:#334155;min-height:18px;overflow-wrap:anywhere}
+#cartModal .modal{max-height:calc(100dvh - 28px);display:flex;flex-direction:column;overflow:hidden;gap:6px}
+.cart-modal-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cart-modal-header h3{margin:0}
+.cart-modal-header .btn{padding:7px 11px}
+#cartModalItems{min-height:0;max-height:47vh;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid #e1e8f0;border-bottom:1px solid #e1e8f0}
+#cartModal .total{margin:5px 0}
+.cartline>div:first-child{min-width:0;overflow-wrap:anywhere}
+.qty{white-space:nowrap;align-self:center;flex-shrink:0;display:flex;align-items:center;gap:5px}
+.qty button{width:33px;min-height:31px;padding:3px 5px;font-size:16px}
+@media(max-width:350px){.cart-summary{padding:10px 7px}.cart-summary .cart-title{font-size:12px}.cart-summary .cart-amount{font-size:13px}.cart-sticky{gap:5px}.admin-thumb{width:35px;height:35px;flex-basis:35px}}
 </style></head><body>
 <header><div class="store-head"><button type="button" class="shop-photo-button" id="openShopPhoto" aria-label="दुकान की फोटो बड़ी देखें"><img id="shopPhoto" alt="Pundir Electric Store की असली फोटो"></button><div class="store-info"><h1>⚡ PUNDIR ELECTRIC STORE</h1><p>Gangoh Road, Nanauta, Saharanpur</p><a class="shop-phone" id="shopPhone" href="tel:+919720004080">☎ 9720004080</a></div></div></header>
 <main class="wrap"><div class="adminbar"><div><b>दुकान के प्रोडक्ट</b><div class="small">प्रोडक्ट चुनें और अपना Estimate बनाएं</div></div><div class="row"><button class="btn light" id="adminToggle">Admin Login</button></div></div>
-<div class="toolbar"><input id="search" class="search" placeholder="प्रोडक्ट खोजें…"><button class="btn" id="cartJump">बिल <span id="cartCount">0</span></button></div><div class="cats" id="cats"></div><p class="small" id="connection" role="status">ऑनलाइन कैटलॉग से जुड़ रहे हैं…</p><div class="viewbar no-print"><span class="small">प्रोडक्ट साइज</span><div class="size-options" role="group" aria-label="प्रोडक्ट का साइज"><button type="button" data-size="small">छोटा</button><button type="button" data-size="medium" class="active">मध्यम</button><button type="button" data-size="large">बड़ा</button></div></div><div class="grid" id="products" data-size="medium"></div>
-<section class="panel hidden" id="admin"><h2>Admin Panel · प्रोडक्ट मैनेज करें</h2><div class="small">आपके बदलाव Firebase पर सेव होंगे। ग्राहक इंटरनेट से नए रेट और प्रोडक्ट देख सकेंगे।</div><details id="storeSettings"><summary>दुकान की फोटो और मोबाइल नंबर बदलें</summary><label class="small" for="shopPhoneInput">दुकान का मोबाइल नंबर</label><input id="shopPhoneInput" class="field" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"><img id="shopPhotoPreview" alt="दुकान की फोटो"><label class="small" for="shopPhotoInput">नई दुकान की फोटो चुनें (वैकल्पिक)</label><input id="shopPhotoInput" class="field" type="file" accept="image/*"><div class="row"><button type="button" class="btn" id="saveShopProfile">दुकान की जानकारी सेव करें</button><button type="button" class="btn light" id="cancelShopProfile">रद्द करें</button></div><p id="profileStatus" class="small" role="status"></p></details><div id="adminForm"><input id="pname" class="field" placeholder="प्रोडक्ट का नाम"><label class="small" for="pcat">प्रोडक्ट की कैटेगरी चुनें</label><select id="pcat" class="field"></select><input id="pprice" class="field" type="number" min="0" step="0.01" placeholder="रेट ₹"><label class="small" for="pimage">प्रोडक्ट की फोटो</label><input id="pimage" class="field" type="file" accept="image/*"><div id="photoPreview" class="small"></div><button class="btn light hidden" id="removePhoto" type="button">फोटो हटाएं</button><div class="row" style="margin-top:8px"><button class="btn" id="saveProduct">प्रोडक्ट सेव करें</button><button class="btn light hidden" id="cancelEdit">रद्द करें</button></div><p id="adminStatus" class="small" role="status"></p></div><hr><h3 style="font-size:14px;margin:12px 0 5px">अपनी कैटेगरी खुद बनाएं</h3><div class="small">जैसे: लेंटार का सामान, झिरी का सामान, फिटिंग का सामान आदि।</div><div class="row"><input id="newcat" class="field" placeholder="नई कैटेगरी का नाम"><button class="btn" id="addCat" style="white-space:nowrap">+ जोड़ें</button></div><div id="categoryList"></div><h3 style="font-size:14px">सेव किए गए प्रोडक्ट</h3><div id="adminList"></div></section>
+<div class="cart-sticky no-print"><button type="button" class="cart-summary" id="cartJump" aria-label="Cart खोलें"><div><div class="cart-title">🛒 Cart · चुना सामान</div><div class="cart-count"><span id="cartCount">0</span> मात्रा · <span id="cartKinds">0</span> प्रोडक्ट</div></div><div class="cart-right"><div class="cart-amount" id="cartTopTotal">₹0</div><div class="cart-open">देखें ›</div></div></button><button type="button" class="btn light hidden" id="adminQuick">सामान<br>मैनेज करें</button></div><div class="toolbar"><input id="search" class="search" placeholder="प्रोडक्ट खोजें…" aria-label="ग्राहक कैटलॉग खोजें"></div><div class="cats" id="cats"></div><p class="small" id="connection" role="status">ऑनलाइन कैटलॉग से जुड़ रहे हैं…</p><div class="viewbar no-print"><span class="small">प्रोडक्ट साइज</span><div class="size-options" role="group" aria-label="प्रोडक्ट का साइज"><button type="button" data-size="small">छोटा</button><button type="button" data-size="medium" class="active">मध्यम</button><button type="button" data-size="large">बड़ा</button></div></div><div class="grid" id="products" data-size="medium"></div>
+<section class="panel hidden" id="admin"><h2>Admin Panel · प्रोडक्ट मैनेज करें</h2><div class="small">आपके बदलाव Firebase पर सेव होंगे। ग्राहक इंटरनेट से नए रेट और प्रोडक्ट देख सकेंगे।</div><details id="storeSettings"><summary>दुकान की फोटो और मोबाइल नंबर बदलें</summary><label class="small" for="shopPhoneInput">दुकान का मोबाइल नंबर</label><input id="shopPhoneInput" class="field" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"><img id="shopPhotoPreview" alt="दुकान की फोटो"><label class="small" for="shopPhotoInput">नई दुकान की फोटो चुनें (वैकल्पिक)</label><input id="shopPhotoInput" class="field" type="file" accept="image/*"><div class="row"><button type="button" class="btn" id="saveShopProfile">दुकान की जानकारी सेव करें</button><button type="button" class="btn light" id="cancelShopProfile">रद्द करें</button></div><p id="profileStatus" class="small" role="status"></p></details>
+<div class="admin-section-head"><h3>सेव किए गए प्रोडक्ट खोजें और बदलें</h3><button type="button" class="chip" id="adminNewProduct">+ नया प्रोडक्ट</button></div>
+<label class="small" for="adminSearch">सामान का नाम, कैटेगरी या रेट</label><input class="field" type="search" id="adminSearch" placeholder="जैसे Wire, पंखा, 500…" autocomplete="off">
+<select class="field" id="adminCategoryFilter" aria-label="प्रोडक्ट की कैटेगरी से खोजें"><option value="">सभी कैटेगरी</option></select><p class="small" id="adminResultCount" role="status"></p>
+<div class="admin-products" id="adminList"></div>
+<div class="admin-section-head"><h3 id="adminFormTitle">नया प्रोडक्ट जोड़ें</h3></div><div id="adminForm"><input id="pname" class="field" placeholder="प्रोडक्ट का नाम"><label class="small" for="pcat">प्रोडक्ट की कैटेगरी चुनें</label><select id="pcat" class="field"></select><input id="pprice" class="field" type="number" min="0" step="0.01" placeholder="रेट ₹"><label class="small" for="pimage">प्रोडक्ट की फोटो</label><input id="pimage" class="field" type="file" accept="image/*"><div id="photoPreview" class="small"></div><button class="btn light hidden" id="removePhoto" type="button">फोटो हटाएं</button><div class="row" style="margin-top:8px"><button class="btn" id="saveProduct">प्रोडक्ट सेव करें</button><button class="btn light hidden" id="cancelEdit">रद्द करें</button></div><p id="adminStatus" class="small" role="status"></p></div><hr><div id="categoryManage"><h3 style="font-size:14px;margin:12px 0 5px">कैटेगरी जोड़ें / नाम बदलें</h3><div class="small">जैसे: लेंटार का सामान, झिरी का सामान, फिटिंग का सामान आदि।</div><div class="row"><input id="newcat" class="field" placeholder="नई कैटेगरी का नाम"><button class="btn" id="addCat" style="white-space:nowrap">+ जोड़ें</button></div><p class="small" id="categoryStatus" role="status"></p><div id="categoryList"></div></div></section>
 <section class="panel" id="bill"><h2>आपका Estimate Bill</h2><div id="cart"><div class="empty">अभी कोई प्रोडक्ट नहीं चुना गया है।</div></div><div class="total" id="total">कुल: ₹0</div><div class="row no-print" style="margin-top:12px"><button class="btn" id="printBill" style="flex:1">बिल PDF / Print</button><button class="btn light" id="shareBill" style="flex:1">WhatsApp Share</button></div><button class="btn no-print thermal-btn" id="thermalPrint">🖨 2 इंच Bluetooth Print</button><p class="small">यह केवल अनुमानित बिल है, टैक्स इनवॉइस नहीं। अंतिम कीमत दुकान पर पुष्टि करें।</p><p class="small no-print">PDF सेव करने के लिए Print स्क्रीन पर Save as PDF चुनें।</p></section>
 <div class="foot">PUNDIR ELECTRIC STORE · Nanauta, Saharanpur</div></main>
 <div class="modalback hidden" id="login"><div class="modal"><h3>Admin Login</h3><label class="small" for="email">Firebase Admin ईमेल</label><input class="field" id="email" type="email" autocomplete="username" placeholder="ईमेल"><label class="small" for="password">पासवर्ड</label><input class="field" id="password" type="password" autocomplete="current-password" placeholder="Firebase पासवर्ड"><p class="small" id="loginStatus" role="status"></p><div class="row"><button class="btn" id="loginGo">Login</button><button class="btn light" id="loginCancel">Cancel</button></div></div></div>
@@ -68,6 +113,8 @@ header h1{font-size:clamp(17px,5vw,21px);line-height:1.15}
 <div class="thermal-actions"><button type="button" class="btn light" id="thermalFind">प्रिंटर खोजें</button><button type="button" class="btn light" id="thermalSettings">Bluetooth Settings</button></div>
 <p class="small" id="thermalStatus" role="status"></p><button type="button" class="btn" id="thermalSend" style="width:100%" disabled>प्रिंट निकालें</button>
 <div class="thermal-actions"><button type="button" class="btn" id="thermalShare">Thermer में भेजें</button><button type="button" class="btn light" id="thermalClose">बंद करें</button></div></div></div>
+<div class="modalback hidden no-print" id="cartModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle"><div class="cart-modal-header"><h3 id="cartModalTitle">🛒 आपका Cart</h3><button class="btn light" id="cartClose" type="button">बंद करें</button></div><div class="small" id="cartModalCount"></div><div id="cartModalItems"></div><div class="total" id="cartModalTotal">कुल: ₹0</div><div class="row"><button class="btn" id="cartPdf" style="flex:1" type="button">PDF / Print</button><button class="btn light" id="cartShare" style="flex:1" type="button">WhatsApp Share</button></div><button class="btn" id="cartThermal" style="width:100%" type="button">🖨 2 इंच Bluetooth Print</button></div></div>
+<div class="modalback hidden no-print" id="renameModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameTitle"><h3 id="renameTitle">कैटेगरी का नाम बदलें</h3><p class="small" id="renameHint"></p><label class="small" for="renameInput">नया नाम</label><input class="field" id="renameInput" placeholder="कैटेगरी का नया नाम" maxlength="100"><p class="small" id="renameStatus" role="status"></p><div class="row"><button class="btn" id="renameSave" type="button">नाम सेव करें</button><button class="btn light" id="renameCancel" type="button">रद्द करें</button></div></div></div>
 <script type="module">
 
 const firebaseConfig={
@@ -86,7 +133,7 @@ let shopPhoneNumber=DEFAULT_PHONE,shopPhoto=DEFAULT_SHOP_PHOTO,profileDraftImage
 let cardSize='medium';
 try {const s=localStorage.getItem('pes_card_size');if(['small','medium','large'].includes(s))cardSize=s;}catch(e){}
 const cardBadges=new Map();
-let quantityProductId=null;
+let quantityProductId=null,renameSource=null;
 const ALL=Symbol('all');
 let fs,au,db,auth,products=[],savedCats=defaultCats.slice(),category=ALL,admin=false,ready=false,connected=false,busy=false,editing=null,editingImage=null;
 const cart=new Map();
@@ -139,33 +186,74 @@ function render(){
 }
 function entries(){return [...cart].map(([id,n])=>({p:products.find(p=>p.id===id),n})).filter(x=>x.p);}
 function change(id,d){setQuantity(id,(cart.get(id)||0)+d);}
-function renderCart(){
- for(const [id,badge] of cardBadges){const n=cart.get(id)||0;badge.textContent='× '+n;badge.classList.toggle('hidden',!n);}
- const list=entries(),out=$('cart');out.replaceChildren();
- $('cartCount').textContent=list.reduce((a,x)=>a+x.n,0);
- $('total').textContent='कुल: '+money(list.reduce((a,x)=>a+x.p.price*x.n,0));
+function renderCartItems(out,list){
+ out.replaceChildren();
  if(!list.length){out.append(node('div','empty','अभी कोई प्रोडक्ट नहीं चुना गया है।'));return;}
- for(const {p,n} of list){const line=node('div','cartline'),left=node('div'),qty=node('div','qty');
- left.append(node('b','',p.name),node('div','small',money(p.price)+' × '+n+' = '+money(p.price*n)));
- qty.append(button('−','',()=>change(p.id,-1)),document.createTextNode(' '+n+' '),button('+','',()=>change(p.id,1)));
- line.append(left,qty);out.append(line);}
-}
-function renderAdmin(){
- const select=$('pcat'),cur=select.value;select.replaceChildren();
- for(const c of categories()){const opt=node('option','',c);opt.value=c;select.append(opt);}
- if(categories().includes(cur))select.value=cur;
- const cats=$('categoryList');cats.replaceChildren();
- for(const c of categories()){const line=node('div','cartline');line.append(node('span','',c),button('हटाएं','chip',()=>removeCat(c)));cats.append(line);}
- const list=$('adminList');list.replaceChildren();
- for(const p of products){
-  const line=node('div','cartline'),actions=node('div','row');
-  actions.append(button('बदलें','chip',()=>editProduct(p)),button('हटाएं','chip',()=>removeProduct(p)));
-  line.append(node('span','',p.name+' · '+p.cat+' · '+money(p.price)),actions);list.append(line);
+ for(const {p,n} of list){
+  const line=node('div','cartline'),left=node('div'),qty=node('div','qty');
+  left.append(node('b','',p.name),node('div','small',money(p.price)+' × '+n+' = '+money(p.price*n)));
+  const minus=button('−','',()=>change(p.id,-1)),plus=button('+','',()=>change(p.id,1));
+  minus.setAttribute('aria-label',p.name+' की मात्रा घटाएं');plus.setAttribute('aria-label',p.name+' की मात्रा बढ़ाएं');
+  qty.append(minus,node('b','',String(n)),plus);
+  line.append(left,qty);out.append(line);
  }
 }
+function renderCart(){
+ for(const [id,badge] of cardBadges){const n=cart.get(id)||0;badge.textContent='× '+n;badge.classList.toggle('hidden',!n);}
+ const list=entries(),count=list.reduce((a,x)=>a+x.n,0),sum=list.reduce((a,x)=>a+x.p.price*x.n,0);
+ $('cartCount').textContent=count;$('cartKinds').textContent=list.length;$('cartTopTotal').textContent=money(sum);
+ $('cartJump').setAttribute('aria-label','Cart खोलें: '+list.length+' प्रोडक्ट, '+count+' मात्रा, '+money(sum));
+ $('total').textContent='कुल: '+money(sum);$('cartModalTotal').textContent='कुल: '+money(sum);
+ $('cartModalCount').textContent=list.length+' अलग प्रोडक्ट · कुल मात्रा '+count;
+ for(const id of ['cartPdf','cartShare','cartThermal'])$(id).disabled=!list.length;
+ renderCartItems($('cart'),list);renderCartItems($('cartModalItems'),list);
+}
+function normalizeSearch(value){return String(value||'').normalize('NFKC').trim().toLowerCase().replace(/\s+/g,' ');}
+function renderAdminProducts(){
+ if(!admin)return;
+ const q=normalizeSearch($('adminSearch').value),selected=$('adminCategoryFilter').value;
+ const words=q.split(' ').filter(Boolean);
+ const found=products.filter(p=>{
+  const hay=normalizeSearch(p.name+' '+p.cat+' '+p.price+' '+money(p.price));
+  return (!selected||p.cat===selected)&&words.every(word=>hay.includes(word));
+ });
+ $('adminResultCount').textContent=found.length+' / '+products.length+' प्रोडक्ट';
+ const list=$('adminList');list.replaceChildren();
+ if(!found.length){list.append(node('div','empty','कोई प्रोडक्ट नहीं मिला।'));return;}
+ for(const p of found){
+  const line=node('div','admin-item'),info=node('div','admin-item-info'),actions=node('div','admin-item-actions');
+  let thumb;
+  if(p.image){thumb=node('img','admin-thumb');thumb.src=p.image;thumb.alt='';thumb.loading='lazy';}
+  else thumb=node('div','admin-thumb',p.emoji||'💡');
+  info.append(node('b','',p.name),node('div','small',p.cat+' · '+money(p.price)));
+  const edit=button('✎ बदलें','chip',()=>editProduct(p));edit.setAttribute('aria-label',p.name+' बदलें');
+  const del=button('हटाएं','chip',()=>removeProduct(p));del.setAttribute('aria-label',p.name+' हटाएं');
+  actions.append(edit,del);line.append(thumb,info,actions);list.append(line);
+ }
+}
+function renderAdmin(){
+ const all=categories();
+ const select=$('pcat'),cur=select.value;select.replaceChildren();
+ for(const c of all){const opt=node('option','',c);opt.value=c;select.append(opt);}
+ if(all.includes(cur))select.value=cur;
+ const filter=$('adminCategoryFilter'),old=filter.value;filter.replaceChildren();
+ const first=node('option','','सभी कैटेगरी');first.value='';filter.append(first);
+ for(const c of all){const opt=node('option','',c);opt.value=c;filter.append(opt);}
+ filter.value=all.includes(old)?old:'';
+ const cats=$('categoryList');cats.replaceChildren();
+ const counts=new Map();for(const p of products)counts.set(p.cat,(counts.get(p.cat)||0)+1);
+ for(const c of all){
+  const line=node('div','category-line'),info=node('div','category-line-info'),actions=node('div','category-line-actions');
+  info.append(node('b','',c),node('div','small',(counts.get(c)||0)+' प्रोडक्ट'));
+  const rename=button('✎ नाम बदलें','chip',()=>openRename(c));rename.setAttribute('aria-label',c+' का नाम बदलें');
+  const remove=button('हटाएं','chip',()=>removeCat(c));remove.setAttribute('aria-label',c+' कैटेगरी हटाएं');
+  actions.append(rename,remove);line.append(info,actions);cats.append(line);
+ }
+ renderAdminProducts();
+}
 function preview(){const v=$('photoPreview');v.replaceChildren();if(editingImage){const img=node('img');img.src=editingImage;img.alt='प्रोडक्ट की फोटो';v.append(img);}else v.textContent='फोटो नहीं चुनी गई';$('removePhoto').classList.toggle('hidden',!editingImage);}
-function resetForm(){editing=null;editingImage=null;$('pname').value='';$('pprice').value='';$('pimage').value='';$('saveProduct').textContent='प्रोडक्ट सेव करें';$('cancelEdit').classList.add('hidden');preview();}
-function editProduct(p){if(busy)return;editing=p.id;editingImage=p.image||null;$('pname').value=p.name;$('pprice').value=p.price;$('pcat').value=p.cat;$('pimage').value='';$('saveProduct').textContent='बदलाव सेव करें';$('cancelEdit').classList.remove('hidden');preview();$('admin').scrollIntoView({behavior:'smooth'});}
+function resetForm(){photoVersion++;photoLoading=false;editing=null;editingImage=null;$('adminFormTitle').textContent='नया प्रोडक्ट जोड़ें';$('saveProduct').disabled=busy;$('pname').value='';$('pprice').value='';$('pimage').value='';$('saveProduct').textContent='प्रोडक्ट सेव करें';$('cancelEdit').classList.add('hidden');preview();}
+function editProduct(p){if(!admin||busy)return;adminStatus('');photoVersion++;photoLoading=false;$('saveProduct').disabled=false;editing=p.id;$('adminFormTitle').textContent='प्रोडक्ट बदलें';editingImage=p.image||null;$('pname').value=p.name;$('pprice').value=p.price;$('pcat').value=p.cat;$('pimage').value='';$('saveProduct').textContent='बदलाव सेव करें';$('cancelEdit').classList.remove('hidden');preview();$('adminFormTitle').scrollIntoView({behavior:'smooth',block:'start'});}
 function errorText(e){const code=e&&e.code||'';if(code.includes('permission-denied'))return 'Firebase में लिखने की अनुमति नहीं मिली। Admin खाते और Firestore Rules की जाँच करें।';if(code.includes('invalid-credential')||code.includes('wrong-password')||code.includes('user-not-found'))return 'ईमेल या पासवर्ड सही नहीं है।';if(code.includes('network')||code.includes('unavailable'))return 'इंटरनेट कनेक्शन जाँचें।';return 'काम पूरा नहीं हुआ। '+(code||e?.message||'फिर कोशिश करें।');}
 async function write(task,success){
  if(!admin||!ready||busy)return false;
@@ -221,12 +309,82 @@ $('saveProduct').onclick=async()=>{
  const ok=await write(()=>id?fs.updateDoc(fs.doc(db,'products',id),payload):fs.addDoc(fs.collection(db,'products'),payload),'प्रोडक्ट ऑनलाइन सेव हो गया।');
  if(ok)resetForm();
 };
-async function saveCategories(next){return write(()=>fs.setDoc(fs.doc(db,'products',settingsId),{kind:'category-settings',categories:next}),'कैटेगरी ऑनलाइन सेव हो गई।');}
-$('addCat').onclick=async()=>{const c=$('newcat').value.trim();if(!c||c.length>100){adminStatus('कैटेगरी का नाम 1–100 अक्षर में लिखें।');return;}if(categories().some(x=>x.toLowerCase()===c.toLowerCase())){adminStatus('यह कैटेगरी पहले से मौजूद है।');return;}if(await saveCategories([...categories(),c]))$('newcat').value='';};
-async function removeCat(c){if(products.some(p=>p.cat===c)){adminStatus('इसमें प्रोडक्ट मौजूद हैं। पहले उनकी कैटेगरी बदलें।');return;}if(confirm('यह कैटेगरी हटाएं? '+c))await saveCategories(categories().filter(x=>x!==c));}
+function categoryStatus(msg){$('categoryStatus').textContent=msg;}
+async function saveCategories(next){
+ categoryStatus('ऑनलाइन सेव हो रहा है…');
+ const ok=await write(()=>fs.setDoc(fs.doc(db,'products',settingsId),{kind:'category-settings',categories:next}),'कैटेगरी ऑनलाइन सेव हो गई।');
+ categoryStatus(ok?'कैटेगरी ऑनलाइन सेव हो गई।':$('adminStatus').textContent||'इंटरनेट और Admin Login जाँचें।');return ok;
+}
+function openRename(c){
+ if(!admin||busy)return;
+ renameSource=c;
+ $('renameHint').textContent='वर्तमान नाम: '+c+' · '+products.filter(p=>p.cat===c).length+' प्रोडक्ट। नाम बदलने पर इन प्रोडक्ट की कैटेगरी भी बदलेगी।';
+ $('renameInput').value=c;$('renameStatus').textContent='';$('renameModal').classList.remove('hidden');
+}
+function closeRename(){if(busy)return;renameSource=null;$('renameModal').classList.add('hidden');$('renameStatus').textContent='';}
+async function renameCategory(){
+ if(!admin||busy||!renameSource)return;
+ const old=renameSource,next=$('renameInput').value.trim();
+ const setStatus=msg=>{$('renameStatus').textContent=msg;};
+ if(!next||next.length>100){setStatus('कैटेगरी का नाम 1–100 अक्षर में लिखें।');return;}
+ if(old===next){closeRename();return;}
+ if(categories().some(c=>c!==old&&normalizeSearch(c)===normalizeSearch(next))){setStatus('इस नाम की कैटेगरी पहले से मौजूद है। दूसरा नाम चुनें।');return;}
+ if(!ready||!connected||!navigator.onLine){setStatus('इंटरनेट से जुड़कर फिर कोशिश करें।');return;}
+ const prevCustomer=category,prevFilter=$('adminCategoryFilter').value,prevProduct=$('pcat').value;
+ $('renameSave').disabled=true;$('renameCancel').disabled=true;$('renameInput').disabled=true;setStatus('कैटेगरी और उसके प्रोडक्ट ऑनलाइन अपडेट हो रहे हैं…');
+ let details='',renamedCats=null,updatedIds=new Set();
+ const ok=await write(async()=>{
+  // Fetch current data from the server to include all products in this category,
+  // including products added from another phone before this operation.
+  const collection=fs.collection(db,'products');
+  const settingsRef=fs.doc(db,'products',settingsId);
+  const [source,dest,settings]=await Promise.all([
+    fs.getDocsFromServer(fs.query(collection,fs.where('cat','==',old))),
+    fs.getDocsFromServer(fs.query(collection,fs.where('cat','==',next))),
+    fs.getDocFromServer(settingsRef)
+  ]);
+  const docs=source.docs.filter(d=>d.id!==settingsId&&d.id!==STORE_PROFILE_ID);
+  const current=settings.exists()&&Array.isArray(settings.data().categories)?settings.data().categories.filter(x=>typeof x==='string'):defaultCats;
+  const latest=unique([...current,...products.map(p=>p.cat)]);
+  if(!latest.includes(old)&&docs.length===0){details='यह कैटेगरी अब उपलब्ध नहीं है। सूची दोबारा देखें।';throw Error(details);}
+  if(latest.some(c=>c!==old&&normalizeSearch(c)===normalizeSearch(next))||!dest.empty){details='इस नाम की कैटेगरी पहले से मौजूद है। दूसरा नाम चुनें।';throw Error(details);}
+  // One atomic batch, preserving product IDs, price, image and all other fields.
+  // Refuse oversized batches rather than leaving a partially renamed category.
+  if(docs.length>499){details='इस कैटेगरी में 499 से अधिक प्रोडक्ट हैं। सुरक्षित रूप से नाम बदलने के लिए सहायता लें।';throw Error(details);}
+  const renamed=unique([...latest.map(c=>c===old?next:c),next]);
+  const batch=fs.writeBatch(db);
+  for(const d of docs)batch.update(d.ref,{cat:next});
+  batch.set(settingsRef,{kind:'category-settings',categories:renamed},{merge:true});
+  await batch.commit();renamedCats=renamed;updatedIds=new Set(docs.map(d=>d.id));
+ },'कैटेगरी का नाम और उसके प्रोडक्ट अपडेट हो गए।');
+ $('renameSave').disabled=false;$('renameCancel').disabled=false;$('renameInput').disabled=false;
+ if(ok){
+  savedCats=renamedCats||savedCats;products=products.map(p=>updatedIds.has(p.id)&&p.cat===old?{...p,cat:next}:p);
+  if(prevCustomer===old)category=next;
+  render();
+  if(prevFilter===old){$('adminCategoryFilter').value=next;renderAdminProducts();}
+  if(prevProduct===old)$('pcat').value=next;
+  categoryStatus('“'+old+'” का नाम बदलकर “'+next+'” हो गया।');closeRename();
+ }else setStatus(details||$('adminStatus').textContent||'अभी नाम नहीं बदला। फिर कोशिश करें।');
+}
+$('renameSave').onclick=renameCategory;$('renameCancel').onclick=closeRename;
+$('renameModal').onclick=e=>{if(e.target===$('renameModal'))closeRename();};
+$('renameInput').onkeydown=e=>{if(e.key==='Enter'&&!busy){e.preventDefault();renameCategory();}};
+$('adminSearch').oninput=renderAdminProducts;$('adminCategoryFilter').onchange=renderAdminProducts;
+$('adminQuick').onclick=()=>{if(admin)$('admin').scrollIntoView({behavior:'smooth',block:'start'});};
+$('adminNewProduct').onclick=()=>{if(admin&&!busy){if((editing!==null||$('pname').value.trim()||$('pprice').value||editingImage)&&!confirm('वर्तमान फॉर्म के बिना सेव किए बदलाव छोड़कर नया प्रोडक्ट जोड़ें?'))return;resetForm();adminStatus('');$('adminFormTitle').scrollIntoView({behavior:'smooth',block:'start'});}};
+
+$('addCat').onclick=async()=>{const c=$('newcat').value.trim();if(!c||c.length>100){categoryStatus('कैटेगरी का नाम 1–100 अक्षर में लिखें।');return;}if(categories().some(x=>normalizeSearch(x)===normalizeSearch(c))){categoryStatus('यह कैटेगरी पहले से मौजूद है।');return;}if(await saveCategories([...categories(),c]))$('newcat').value='';};
+async function removeCat(c){if(!admin||busy)return;if(products.some(p=>p.cat===c)){categoryStatus('इसमें प्रोडक्ट मौजूद हैं। यदि सिर्फ नाम बदलना है तो “नाम बदलें” दबाएं।');return;}if(confirm('यह कैटेगरी हटाएं? '+c))await saveCategories(categories().filter(x=>x!==c));}
 async function removeProduct(p){if(confirm('यह प्रोडक्ट हटाएं? '+p.name)){if(await write(()=>fs.deleteDoc(fs.doc(db,'products',p.id)),'प्रोडक्ट हटा दिया गया।')){cart.delete(p.id);if(editing===p.id)resetForm();renderCart();}}}
 $('search').oninput=render;
-$('cartJump').onclick=()=>$('bill').scrollIntoView({behavior:'smooth'});
+function closeCart(){$('cartModal').classList.add('hidden');}
+$('cartJump').onclick=()=>{renderCart();$('cartModal').classList.remove('hidden');};
+$('cartClose').onclick=closeCart;
+$('cartModal').onclick=e=>{if(e.target===$('cartModal'))closeCart();};
+$('cartPdf').onclick=()=>{closeCart();$('printBill').click();};
+$('cartShare').onclick=()=>{closeCart();$('shareBill').click();};
+$('cartThermal').onclick=()=>{closeCart();$('thermalPrint').click();};
 $('adminToggle').onclick=async()=>{
  if(!auth){alert('Firebase अभी तैयार नहीं है। इंटरनेट जाँचें और ऐप फिर खोलें।');return;}
  if(admin){try{await au.signOut(auth);}catch(e){adminStatus(errorText(e));}}else{$('loginStatus').textContent='';$('login').classList.remove('hidden');}
@@ -466,9 +624,9 @@ async function connect(){
     }catch(e){admin=false;}
     if(!admin){$('loginStatus').textContent='यह खाता दुकान का Admin नहीं है।';await au.signOut(auth);}
    }
-   $('admin').classList.toggle('hidden',!admin);$('adminToggle').textContent=admin?'Admin Logout':'Admin Login';
+   $('admin').classList.toggle('hidden',!admin);$('adminQuick').classList.toggle('hidden',!admin);$('adminToggle').textContent=admin?'Admin Logout':'Admin Login';
    if(admin){$('login').classList.add('hidden');resetShopDraft();renderAdmin();$('admin').scrollIntoView({behavior:'smooth'});}
-   else {resetForm();resetShopDraft();$('storeSettings').open=false;}
+   else {resetForm();resetShopDraft();$('storeSettings').open=false;$('adminSearch').value='';$('adminCategoryFilter').value='';closeRename();}
   });
   fs.onSnapshot(fs.collection(db,'products'),{includeMetadataChanges:true},snap=>{
    const list=[];let custom=null,profile=null;
