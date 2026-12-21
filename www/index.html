@@ -44,17 +44,30 @@ header h1{font-size:clamp(17px,5vw,21px);line-height:1.15}
 #storeSettings summary{font-weight:700;color:var(--blue);cursor:pointer}
 #shopPhotoPreview{width:100%;height:114px;object-fit:contain;background:#f3f6fb;border-radius:8px}
 @media(min-width:600px){.grid[data-size=small]{grid-template-columns:repeat(4,minmax(0,1fr))}.grid[data-size=small] .photo{height:110px}.grid[data-size=medium]{grid-template-columns:repeat(3,minmax(0,1fr))}.grid[data-size=large]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.thermal-btn{display:block;width:100%;margin-top:9px}
+.receipt-preview{background:#edf1f5;border:1px solid #dde5ee;border-radius:12px;padding:10px;max-height:32vh;overflow:auto;text-align:center}
+.receipt-preview img{display:block;width:min(100%,260px);height:auto;margin:auto;background:#fff}
+#thermalModal .modal{max-height:calc(100dvh - 26px)}
+.thermal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.thermal-actions .btn{white-space:normal;padding:9px}
+#thermalStatus{color:#334155;min-height:22px;overflow-wrap:anywhere;line-height:1.5}
 </style></head><body>
 <header><div class="store-head"><button type="button" class="shop-photo-button" id="openShopPhoto" aria-label="दुकान की फोटो बड़ी देखें"><img id="shopPhoto" alt="Pundir Electric Store की असली फोटो"></button><div class="store-info"><h1>⚡ PUNDIR ELECTRIC STORE</h1><p>Gangoh Road, Nanauta, Saharanpur</p><a class="shop-phone" id="shopPhone" href="tel:+919720004080">☎ 9720004080</a></div></div></header>
 <main class="wrap"><div class="adminbar"><div><b>दुकान के प्रोडक्ट</b><div class="small">प्रोडक्ट चुनें और अपना Estimate बनाएं</div></div><div class="row"><button class="btn light" id="adminToggle">Admin Login</button></div></div>
 <div class="toolbar"><input id="search" class="search" placeholder="प्रोडक्ट खोजें…"><button class="btn" id="cartJump">बिल <span id="cartCount">0</span></button></div><div class="cats" id="cats"></div><p class="small" id="connection" role="status">ऑनलाइन कैटलॉग से जुड़ रहे हैं…</p><div class="viewbar no-print"><span class="small">प्रोडक्ट साइज</span><div class="size-options" role="group" aria-label="प्रोडक्ट का साइज"><button type="button" data-size="small">छोटा</button><button type="button" data-size="medium" class="active">मध्यम</button><button type="button" data-size="large">बड़ा</button></div></div><div class="grid" id="products" data-size="medium"></div>
 <section class="panel hidden" id="admin"><h2>Admin Panel · प्रोडक्ट मैनेज करें</h2><div class="small">आपके बदलाव Firebase पर सेव होंगे। ग्राहक इंटरनेट से नए रेट और प्रोडक्ट देख सकेंगे।</div><details id="storeSettings"><summary>दुकान की फोटो और मोबाइल नंबर बदलें</summary><label class="small" for="shopPhoneInput">दुकान का मोबाइल नंबर</label><input id="shopPhoneInput" class="field" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"><img id="shopPhotoPreview" alt="दुकान की फोटो"><label class="small" for="shopPhotoInput">नई दुकान की फोटो चुनें (वैकल्पिक)</label><input id="shopPhotoInput" class="field" type="file" accept="image/*"><div class="row"><button type="button" class="btn" id="saveShopProfile">दुकान की जानकारी सेव करें</button><button type="button" class="btn light" id="cancelShopProfile">रद्द करें</button></div><p id="profileStatus" class="small" role="status"></p></details><div id="adminForm"><input id="pname" class="field" placeholder="प्रोडक्ट का नाम"><label class="small" for="pcat">प्रोडक्ट की कैटेगरी चुनें</label><select id="pcat" class="field"></select><input id="pprice" class="field" type="number" min="0" step="0.01" placeholder="रेट ₹"><label class="small" for="pimage">प्रोडक्ट की फोटो</label><input id="pimage" class="field" type="file" accept="image/*"><div id="photoPreview" class="small"></div><button class="btn light hidden" id="removePhoto" type="button">फोटो हटाएं</button><div class="row" style="margin-top:8px"><button class="btn" id="saveProduct">प्रोडक्ट सेव करें</button><button class="btn light hidden" id="cancelEdit">रद्द करें</button></div><p id="adminStatus" class="small" role="status"></p></div><hr><h3 style="font-size:14px;margin:12px 0 5px">अपनी कैटेगरी खुद बनाएं</h3><div class="small">जैसे: लेंटार का सामान, झिरी का सामान, फिटिंग का सामान आदि।</div><div class="row"><input id="newcat" class="field" placeholder="नई कैटेगरी का नाम"><button class="btn" id="addCat" style="white-space:nowrap">+ जोड़ें</button></div><div id="categoryList"></div><h3 style="font-size:14px">सेव किए गए प्रोडक्ट</h3><div id="adminList"></div></section>
-<section class="panel" id="bill"><h2>आपका Estimate Bill</h2><div id="cart"><div class="empty">अभी कोई प्रोडक्ट नहीं चुना गया है।</div></div><div class="total" id="total">कुल: ₹0</div><div class="row no-print" style="margin-top:12px"><button class="btn" id="printBill" style="flex:1">बिल PDF / Print</button><button class="btn light" id="shareBill" style="flex:1">WhatsApp Share</button></div><p class="small">यह केवल अनुमानित बिल है, टैक्स इनवॉइस नहीं। अंतिम कीमत दुकान पर पुष्टि करें।</p><p class="small no-print">PDF सेव करने के लिए Print स्क्रीन पर Save as PDF चुनें।</p></section>
+<section class="panel" id="bill"><h2>आपका Estimate Bill</h2><div id="cart"><div class="empty">अभी कोई प्रोडक्ट नहीं चुना गया है।</div></div><div class="total" id="total">कुल: ₹0</div><div class="row no-print" style="margin-top:12px"><button class="btn" id="printBill" style="flex:1">बिल PDF / Print</button><button class="btn light" id="shareBill" style="flex:1">WhatsApp Share</button></div><button class="btn no-print thermal-btn" id="thermalPrint">🖨 2 इंच Bluetooth Print</button><p class="small">यह केवल अनुमानित बिल है, टैक्स इनवॉइस नहीं। अंतिम कीमत दुकान पर पुष्टि करें।</p><p class="small no-print">PDF सेव करने के लिए Print स्क्रीन पर Save as PDF चुनें।</p></section>
 <div class="foot">PUNDIR ELECTRIC STORE · Nanauta, Saharanpur</div></main>
 <div class="modalback hidden" id="login"><div class="modal"><h3>Admin Login</h3><label class="small" for="email">Firebase Admin ईमेल</label><input class="field" id="email" type="email" autocomplete="username" placeholder="ईमेल"><label class="small" for="password">पासवर्ड</label><input class="field" id="password" type="password" autocomplete="current-password" placeholder="Firebase पासवर्ड"><p class="small" id="loginStatus" role="status"></p><div class="row"><button class="btn" id="loginGo">Login</button><button class="btn light" id="loginCancel">Cancel</button></div></div></div>
 
 <div class="modalback hidden no-print" id="quantityModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="quantityTitle"><h3 id="quantityTitle">प्रोडक्ट की मात्रा</h3><p id="quantityPrice" class="small"></p><label class="small" for="quantityInput">बिल में चुनी गई मात्रा</label><div class="quantity-controls"><button type="button" class="btn light" id="quantityMinus" aria-label="मात्रा घटाएं">−</button><input id="quantityInput" type="number" inputmode="numeric" min="0" max="99999" step="1" value="0"><button type="button" class="btn light" id="quantityPlus" aria-label="मात्रा बढ़ाएं">+</button></div><p id="quantityAmount" class="price"></p><div class="row"><button type="button" class="btn" id="quantitySave">बिल में सेव करें</button><button type="button" class="btn light" id="quantityClose">बंद करें</button></div></div></div>
 <div class="modalback hidden no-print" id="shopPhotoModal"><div class="modal" role="dialog" aria-modal="true" aria-label="दुकान की फोटो"><h3>PUNDIR ELECTRIC STORE</h3><img id="shopPhotoLarge" alt="दुकान की असली फोटो"><button type="button" class="btn light" id="closeShopPhoto" style="margin-top:12px">बंद करें</button></div></div>
+<div class="modalback hidden no-print" id="thermalModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="thermalTitle"><h3 id="thermalTitle">2 इंच Bluetooth Print</h3><div class="small">MPT-II · 58 mm थर्मल पर्ची</div><div class="receipt-preview"><img id="thermalPreview" alt="थर्मल बिल का प्रीव्यू"></div>
+<label class="small" for="thermalSelect">Paired Bluetooth प्रिंटर</label><select id="thermalSelect" class="field"><option value="">प्रिंटर चुनें</option></select>
+<div class="thermal-actions"><button type="button" class="btn light" id="thermalFind">प्रिंटर खोजें</button><button type="button" class="btn light" id="thermalSettings">Bluetooth Settings</button></div>
+<p class="small" id="thermalStatus" role="status"></p><button type="button" class="btn" id="thermalSend" style="width:100%" disabled>प्रिंट निकालें</button>
+<div class="thermal-actions"><button type="button" class="btn" id="thermalShare">Thermer में भेजें</button><button type="button" class="btn light" id="thermalClose">बंद करें</button></div></div></div>
 <script type="module">
 
 const firebaseConfig={
@@ -257,6 +270,174 @@ $('shareBill').onclick=async()=>{
  if(navigator.share){try{await navigator.share({title:'Estimate Bill',text:msg});return;}catch(e){if(e.name==='AbortError')return;}}
  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
 };
+const THERMAL_WIDTH=384;
+let thermalImage='',thermalBusy=false,thermalDevices=[];
+function receiptCanvas(list){
+ const canvas=document.createElement('canvas');
+ canvas.width=THERMAL_WIDTH;
+ const ctx=canvas.getContext('2d');
+ if(!ctx)throw Error('बिल की फोटो नहीं बनी।');
+ const left=12,right=372,contentWidth=right-left,ops=[];
+ let y=12;
+ const font=(size,bold=false)=>(bold?'700 ':'400 ')+size+'px sans-serif';
+ function wrap(text,maxWidth,f){
+  ctx.font=f;
+  const parts=String(text).trim().replace(/\s+/g,' ').split(' ');
+  const lines=[];
+  let line='';
+  for(const part of parts){
+   const combined=line?line+' '+part:part;
+   if(ctx.measureText(combined).width<=maxWidth){line=combined;continue;}
+   if(line){lines.push(line);line='';}
+   if(ctx.measureText(part).width<=maxWidth){line=part;continue;}
+   const graphemes=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter('hi',{granularity:'grapheme'}).segment(part)].map(s=>s.segment):Array.from(part);
+   for(const ch of graphemes){
+    if(line && ctx.measureText(line+ch).width>maxWidth){lines.push(line);line='';}
+    line+=ch;
+   }
+  }
+  if(line)lines.push(line);
+  return lines.length?lines:[''];
+ }
+ function lineText(text,{size=19,bold=false,align='left',gap=3}={}){
+  const f=font(size,bold),step=Math.ceil(size*1.45)+gap;
+  for(const t of wrap(text,contentWidth,f)){
+   y+=Math.ceil(size*1.1);
+   ops.push({text:t,x:align==='center'?THERMAL_WIDTH/2:align==='right'?right:left,y,f,align});
+   y+=step-Math.ceil(size*1.1);
+  }
+ }
+ function rule(){y+=6;ops.push({rule:true,y});y+=9;}
+ lineText('PUNDIR ELECTRIC STORE',{size:25,bold:true,align:'center'});
+ lineText('Gangoh Road, Nanauta, Saharanpur',{size:18,align:'center',gap:0});
+ lineText('Mob: '+shopPhoneNumber,{size:20,bold:true,align:'center',gap:2});
+ rule();
+ lineText('ESTIMATE BILL',{size:22,bold:true,align:'center'});
+ lineText(new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}),{size:17,align:'center'});
+ rule();
+ list.forEach(({p,n},i)=>{
+  lineText((i+1)+'. '+p.name,{size:21,bold:true,gap:0});
+  const f=font(18),rate=n+' × '+money(p.price),amount=money(p.price*n);ctx.font=f;
+  if(ctx.measureText(rate).width+ctx.measureText(amount).width+14<=contentWidth){
+   y+=20;ops.push({text:rate,x:left,y,f,align:'left'},{text:amount,x:right,y,f:font(18,true),align:'right'});y+=9;
+  }else{
+   lineText(rate,{size:18,gap:0});
+   lineText(amount,{size:19,bold:true,align:'right',gap:0});
+  }
+  y+=5;
+ });
+ rule();
+ lineText('कुल: '+money(list.reduce((sum,x)=>sum+x.n*x.p.price,0)),{size:25,bold:true,align:'right'});
+ rule();
+ lineText('यह अनुमानित बिल है, टैक्स इनवॉइस नहीं।',{size:17,align:'center',gap:1});
+ lineText('अंतिम कीमत दुकान पर पुष्टि करें।',{size:17,align:'center',gap:1});
+ lineText('धन्यवाद!',{size:21,bold:true,align:'center',gap:1});
+ if(y+16>24000)throw Error('बिल बहुत लंबा है। कृपया इसे दो छोटे बिलों में प्रिंट करें।');
+ canvas.height=Math.ceil(y+16);
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='#000';ctx.strokeStyle='#000';ctx.lineWidth=2;
+ for(const op of ops){
+  if(op.rule){ctx.beginPath();ctx.moveTo(left,op.y);ctx.lineTo(right,op.y);ctx.stroke();}
+  else{ctx.font=op.f;ctx.textAlign=op.align;ctx.textBaseline='alphabetic';ctx.fillText(op.text,op.x,op.y);}
+ }
+ return canvas;
+}
+function thermalStatus(msg){$('thermalStatus').textContent=msg;}
+async function thermalNative(method,params={}){
+ const cap=window.Capacitor;
+ if(cap?.Plugins?.ThermalPrinter&&typeof cap.Plugins.ThermalPrinter[method]==='function')return cap.Plugins.ThermalPrinter[method](params);
+ if(cap?.nativePromise&&cap?.PluginHeaders?.some?.(p=>p.name==='ThermalPrinter'))return cap.nativePromise('ThermalPrinter',method,params);
+ throw Error('THERMAL_UNAVAILABLE');
+}
+function printerError(e){
+ const msg=String(e?.message||e||'');
+ const errs={
+  BLUETOOTH_PERMISSION:'Bluetooth / Nearby devices की अनुमति दें। फोन की Settings में ऐप की Permissions भी जाँच सकते हैं।',
+  BLUETOOTH_OFF:'फोन का Bluetooth चालू करें, प्रिंटर से जोड़ें और दोबारा खोजें।',
+  BLUETOOTH_UNAVAILABLE:'इस फोन में Bluetooth उपलब्ध नहीं है।',
+  CHOOSE_PRINTER:'पहले MPT-II प्रिंटर चुनें।',
+  PAIR_PRINTER:'प्रिंटर को फोन की Bluetooth Settings में Pair करें।',
+  CONNECT_FAILED:'प्रिंटर से संपर्क नहीं हुआ। उसे चालू रखें, Bluetooth में Pair करें और अन्य प्रिंट ऐप बंद करके फिर कोशिश करें।',
+  PRINT_INTERRUPTED:'प्रिंट बीच में रुक गया हो सकता है। पर्ची देखकर ही दोबारा प्रिंट करें।',
+  PRINT_BUSY:'एक प्रिंट पहले से चल रहा है।',
+  INVALID_RECEIPT:'बिल की फोटो तैयार नहीं हुई। फिर प्रयास करें।',
+  DEVICES_FAILED:'Bluetooth प्रिंटर नहीं खोजे जा सके।',
+  SETTINGS_FAILED:'फोन की Bluetooth Settings स्वयं खोलें।',
+  SHARE_FAILED:'प्रिंट ऐप में बिल भेजना संभव नहीं हुआ।',
+  THERMAL_UNAVAILABLE:'2 इंच का Bluetooth प्रिंट इस Android ऐप के नए संस्करण में उपलब्ध है।'
+ };
+ for(const k of Object.keys(errs))if(msg.includes(k))return errs[k];
+ return 'प्रिंट नहीं हुआ। '+msg;
+}
+function lockThermal(busy){
+ thermalBusy=busy;
+ for(const id of ['thermalFind','thermalSettings','thermalClose','thermalShare','thermalSelect'])$(id).disabled=busy;
+ $('thermalSend').disabled=busy||!$('thermalSelect').value;
+}
+function setThermalDevices(list){
+ thermalDevices=list;
+ const select=$('thermalSelect');let old=select.value;
+ if(!old)try{old=localStorage.getItem('pes_printer_address')||'';}catch(e){}
+ select.replaceChildren();
+ const placeholder=node('option','','प्रिंटर चुनें');placeholder.value='';select.append(placeholder);
+ for(const d of list){
+  const opt=node('option','',d.name+' · '+d.address);opt.value=d.address;select.append(opt);
+ }
+ if(list.some(d=>d.address===old))select.value=old;
+ else select.value='';
+ $('thermalSend').disabled=thermalBusy||!select.value;
+}
+async function refreshThermal(){
+ if(thermalBusy)return;
+ lockThermal(true);thermalStatus('जुड़े हुए Bluetooth प्रिंटर खोज रहे हैं…');
+ try{
+  const data=await thermalNative('devices');
+  const list=Array.isArray(data?.devices)?data.devices.filter(d=>typeof d.name==='string'&&typeof d.address==='string'):[];
+  setThermalDevices(list);
+  thermalStatus(list.length?'सूची में से अपना MPT-II प्रिंटर चुनें।':'कोई Paired डिवाइस नहीं मिला। Bluetooth Settings में प्रिंटर Pair करें।');
+ }catch(e){setThermalDevices([]);thermalStatus(printerError(e));}
+ finally{lockThermal(false);}
+}
+$('thermalPrint').onclick=async()=>{
+ const list=entries();
+ if(!list.length){alert('पहले बिल में प्रोडक्ट जोड़ें।');return;}
+ try{
+  if(document.fonts?.ready)await document.fonts.ready;
+  const canvas=receiptCanvas(list);
+  const data=canvas.toDataURL('image/png');
+  thermalImage=data.split(',')[1];
+  if(!thermalImage)throw Error('बिल की फोटो नहीं बनी।');
+  $('thermalPreview').src=data;
+  setThermalDevices([]);
+  $('thermalModal').classList.remove('hidden');
+  thermalStatus('Thermer में भेजें या सीधे प्रिंटर खोजकर प्रिंट निकालें।');
+ }catch(e){alert(e?.message||'प्रिंट बिल तैयार नहीं हुआ।');}
+};
+$('thermalFind').onclick=refreshThermal;
+$('thermalSettings').onclick=async()=>{if(!thermalBusy)try{await thermalNative('settings');thermalStatus('Pair करने के बाद वापस आकर प्रिंटर खोजें।');}catch(e){thermalStatus(printerError(e));}};
+$('thermalSelect').onchange=()=>{$('thermalSend').disabled=thermalBusy||!$('thermalSelect').value;};
+$('thermalClose').onclick=()=>{if(!thermalBusy){$('thermalModal').classList.add('hidden');thermalImage='';$('thermalPreview').removeAttribute('src');}};
+$('thermalModal').onclick=e=>{if(e.target===$('thermalModal'))$('thermalClose').click();};
+$('thermalSend').onclick=async()=>{
+ if(thermalBusy||!thermalImage)return;
+ const address=$('thermalSelect').value;
+ if(!thermalDevices.some(d=>d.address===address)){thermalStatus('पहले प्रिंटर चुनें।');return;}
+ lockThermal(true);thermalStatus('प्रिंटर से कनेक्ट होकर बिल भेज रहे हैं…');
+ try{
+  await thermalNative('print',{address,image:thermalImage});
+  try{localStorage.setItem('pes_printer_address',address);}catch(e){}
+  thermalStatus('बिल प्रिंटर को भेज दिया गया है। पर्ची जाँचें।');
+ }catch(e){thermalStatus(printerError(e));}
+ finally{lockThermal(false);}
+};
+$('thermalShare').onclick=async()=>{
+ if(thermalBusy||!thermalImage)return;
+ lockThermal(true);
+ try{await thermalNative('share',{image:thermalImage});thermalStatus('अपने प्रिंट ऐप को चुनकर 58 mm पेपर पर प्रिंट करें।');}
+ catch(e){thermalStatus(printerError(e));}
+ finally{lockThermal(false);}
+};
+
 window.addEventListener('offline',()=>{connected=false;status('इंटरनेट नहीं है। दिख रहे रेट पुराने हो सकते हैं।');});
 window.addEventListener('online',()=>{status('ऑनलाइन कैटलॉग से दोबारा जुड़ रहे हैं…');});
 document.querySelectorAll('.size-options button').forEach(b=>b.onclick=()=>applyCardSize(b.dataset.size));applyCardSize(cardSize);
