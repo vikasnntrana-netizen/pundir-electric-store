@@ -163,8 +163,9 @@ header h1{font-size:clamp(17px,5vw,21px);line-height:1.15}
 <div class="modalback hidden no-print" id="cartModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle"><div class="cart-modal-header"><h3 id="cartModalTitle">🛒 आपका Cart</h3><button class="btn light" id="cartClose" type="button">बंद करें</button></div><div class="small" id="cartModalCount"></div><div id="cartEditBanner" class="edit-banner hidden" role="status"></div><div class="bill-customer"><label class="small" for="cartCustomerName">ग्राहक का नाम</label><input class="field" id="cartCustomerName" maxlength="100" autocomplete="off" placeholder="ग्राहक का नाम लिखें"><label class="small" for="cartCustomerPhone">ग्राहक का मोबाइल नंबर (वैकल्पिक)</label><input class="field" type="tel" inputmode="tel" id="cartCustomerPhone" maxlength="24" autocomplete="off" placeholder="मोबाइल नंबर"><div class="small bill-date" id="cartCustomerDate"></div></div><div id="cartModalItems"></div><div class="total" id="cartModalTotal">कुल: ₹0</div><div class="bill-tools no-print"><button class="btn" id="cartCustomerSave" type="button">बिल सेव करें</button><button class="btn light" id="cartCustomerNew" type="button">नया बिल</button></div><p class="small bill-save-status no-print" id="cartCustomerStatus" role="status"></p><div class="row"><button class="btn" id="cartPdf" style="flex:1" type="button">PDF / Print</button><button class="btn light" id="cartShare" style="flex:1" type="button">WhatsApp Share</button></div><button class="btn" id="cartThermal" style="width:100%" type="button">🖨 2 इंच Bluetooth Print</button></div></div>
 <div class="modalback hidden no-print" id="renameModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="renameTitle"><h3 id="renameTitle">कैटेगरी का नाम बदलें</h3><p class="small" id="renameHint"></p><label class="small" for="renameInput">नया नाम</label><input class="field" id="renameInput" placeholder="कैटेगरी का नया नाम" maxlength="100"><p class="small" id="renameStatus" role="status"></p><div class="row"><button class="btn" id="renameSave" type="button">नाम सेव करें</button><button class="btn light" id="renameCancel" type="button">रद्द करें</button></div></div></div>
 
-<div class="modalback hidden no-print" id="billHistoryModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle"><div class="cart-modal-header"><h3 id="historyTitle">सेव किए गए बिल</h3><button class="btn light" type="button" id="historyClose">बंद करें</button></div><p class="small">बिल इसी फोन में सेव होते हैं। ऐप हटाने या डेटा साफ करने से ये बिल मिट सकते हैं। जरूरी बिल PDF या WhatsApp से भी सुरक्षित रखें।</p><label class="small" for="historySearch">ग्राहक का नाम, मोबाइल या तारीख</label><input class="field" id="historySearch" type="search" placeholder="पुराने बिल खोजें..." autocomplete="off"><p class="small" id="historyCount" role="status"></p><div id="historyList"></div></div></div>
+<div class="modalback hidden no-print" id="billHistoryModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="historyTitle"><div class="cart-modal-header"><h3 id="historyTitle">सेव किए गए बिल</h3><button class="btn light" type="button" id="historyClose">बंद करें</button></div><p class="small">बिल इसी फोन में सेव होते हैं। ऐप हटाने या डेटा साफ करने से ये बिल मिट सकते हैं। जरूरी बिल PDF या WhatsApp से भी सुरक्षित रखें।</p><label class="small" for="historySearch">ग्राहक का नाम, मोबाइल या तारीख</label><div class="bill-tools"><button class="btn light" id="historyImport" type="button">बिल वापस जोड़ें</button><button class="btn light" id="historyBackup" type="button">बिल बैकअप</button></div><input class="field" id="historySearch" type="search" placeholder="पुराने बिल खोजें..." autocomplete="off"><p class="small" id="historyCount" role="status"></p><div id="historyList"></div></div></div>
 <div class="modalback hidden no-print" id="historyDetailModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="historyDetailTitle"><div class="cart-modal-header"><h3 id="historyDetailTitle">सेव किया गया Estimate</h3><button class="btn light" type="button" id="historyDetailBack">वापस</button></div><div class="history-detail-meta" id="historyDetailMeta"></div><div id="historyDetailItems"></div><div class="total" id="historyDetailTotal"></div><button class="btn history-edit-btn" id="historyEdit" type="button">+ सामान जोड़ें / बिल बदलें</button><div class="history-detail-actions"><button class="btn" id="historyPdf" type="button">PDF / Print</button><button class="btn light" id="historyShare" type="button">WhatsApp Share</button></div><button class="btn thermal-btn" id="historyThermal" type="button">🖨 2 इंच Bluetooth Print</button><p class="small">यह सेव किए गए बिल का मूल रेट है। आज के रेट अलग हो सकते हैं। यह टैक्स इनवॉइस नहीं है।</p><button class="btn light" id="historyDelete" type="button">इस बिल को हटाएं</button></div></div>
+<div class="modalback hidden no-print" id="historyTransferModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="transferTitle"><div class="cart-modal-header"><h3 id="transferTitle">पुराने बिल ट्रांसफर</h3><button class="btn light" type="button" id="transferClose">वापस</button></div><p class="small" id="transferHelp"></p><textarea class="field" id="transferText" rows="8" spellcheck="false" style="resize:vertical;max-width:100%" placeholder="बिल का पूरा टेक्स्ट यहां पेस्ट करें"></textarea><div class="row"><button class="btn" type="button" id="transferCheck">जाँचें</button><button class="btn light hidden" type="button" id="transferCopy">टेक्स्ट कॉपी करें</button><button class="btn light hidden" type="button" id="transferShare">बैकअप शेयर करें</button></div><p class="small" id="transferStatus" role="status"></p><div id="transferPreview"></div><button class="btn hidden" style="width:100%;margin-top:10px" id="transferSave" type="button">बिल वापस सेव करें</button></div></div>
 <script type="module">
 
 const firebaseConfig={
@@ -586,7 +587,124 @@ function editSavedBill(){
  category=ALL;$('search').value='';billNotice('');render();
  $('billEditBanner').scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+// Local transfer only: import text shared by the previous app, or a private backup.
+let transferMode='import',transferRecords=[],transferSnapshot='';
+function transferStatus(msg){$('transferStatus').textContent=msg;}
+function transferReset(){
+ transferRecords=[];transferSnapshot='';$('transferPreview').replaceChildren();$('transferSave').classList.add('hidden');transferStatus('');
+}
+function openTransfer(mode){
+ transferReset();transferMode=mode;
+ const backup=mode==='backup';
+ $('transferTitle').textContent=backup?'सभी बिलों का बैकअप':'पुराना बिल वापस जोड़ें';
+ $('transferHelp').textContent=backup?'इस पूरे टेक्स्ट की एक कॉपी सुरक्षित जगह रखें। इसमें ग्राहक की निजी जानकारी है। अगले अपडेट में इसे वापस पेस्ट कर सकते हैं।':'पुरानी ऐप से WhatsApp Share किया हुआ पूरा बिल, या सेव किया गया बैकअप, यहां पेस्ट करें। पहले जाँचें, फिर सेव करें।';
+ $('transferCheck').classList.toggle('hidden',backup);
+ $('transferCopy').classList.toggle('hidden',!backup);
+ $('transferShare').classList.toggle('hidden',!backup);
+ $('transferText').readOnly=backup;
+ $('transferText').value='';
+ if(backup){
+  if(!loadBillHistory()){alert(historyError);return;}
+  if(!savedBills.length){alert('बैकअप के लिए कोई सेव बिल नहीं है।');return;}
+  $('transferText').value=JSON.stringify({format:'PES-BILL-BACKUP-1',bills:savedBills});
+ }
+ $('billHistoryModal').classList.add('hidden');$('historyTransferModal').classList.remove('hidden');
+}
+function closeTransfer(){$('historyTransferModal').classList.add('hidden');$('transferText').value='';transferReset();loadBillHistory();renderHistory();$('billHistoryModal').classList.remove('hidden');}
+function parseSharedDate(text){
+ // The legacy app shares an en-IN date, generated in the phone's local time.
+ const m=text.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4}),?\s+(\d{1,2}):(\d{2})\s*([ap]m)$/i);
+ if(!m)throw Error('बिल की तारीख समझ नहीं आई। पूरा असली WhatsApp बिल पेस्ट करें।');
+ const month=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(m[2].toLowerCase()),hour=Number(m[4]),minute=Number(m[5]);
+ if(month<0||hour<1||hour>12||minute>59)throw Error('बिल की तारीख सही नहीं है।');
+ const d=new Date(Number(m[3]),month,Number(m[1]),hour%12+(m[6].toLowerCase()==='pm'?12:0),minute);
+ if(d.getFullYear()!==Number(m[3])||d.getMonth()!==month||d.getDate()!==Number(m[1]))throw Error('बिल की तारीख सही नहीं है।');
+ return d.toISOString();
+}
+function parseLegacyBill(text){
+ const lines=text.trim().split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+ const first=lines.shift();if(!first||!/^PUNDIR ELECTRIC STORE\s*[–—-]\s*Estimate Bill$/i.test(first))throw Error('PUNDIR ELECTRIC STORE का पूरा WhatsApp Estimate Bill पेस्ट करें।');
+ let name='',phone='',date='',total=null;const list=[],seen=new Set();
+ for(const line of lines){
+  if(/^मोबाइल:\s*/.test(line)||line==='यह अनुमानित बिल है।')continue;
+  if(/^दिनांक:\s*/.test(line)){date=parseSharedDate(line.replace(/^दिनांक:\s*/,''));continue;}
+  if(/^ग्राहक:\s*/.test(line)){name=line.replace(/^ग्राहक:\s*/,'').trim();continue;}
+  if(/^ग्राहक मोबाइल:\s*/.test(line)){phone=line.replace(/^ग्राहक मोबाइल:\s*/,'').trim();continue;}
+  let m=line.match(/^Total:\s*₹\s*([\d,]+(?:\.\d{1,2})?)$/i);
+  const number=v=>Number(v.replace(/,/g,''));
+  if(m){total=number(m[1]);continue;}
+  m=line.match(/^(.+)\s+\|\s+₹\s*([\d,]+(?:\.\d{1,2})?)\s*[×x]\s*(\d+)\s*=\s*₹\s*([\d,]+(?:\.\d{1,2})?)$/);
+  if(!m)throw Error('बिल की एक लाइन नहीं पढ़ी जा सकी। कृपया पूरा असली टेक्स्ट पेस्ट करें।');
+  const item=m[1].trim(),price=number(m[2]),n=Number(m[3]),amount=number(m[4]);
+  if(!item||!Number.isFinite(price)||price<0||!Number.isSafeInteger(n)||n<1||n>99999||Math.abs(price*n-amount)>0.011)throw Error('बिल की मात्रा या रकम सही नहीं है।');
+  const matches=products.filter(p=>normalizeSearch(p.name)===normalizeSearch(item));
+  let id=matches.length===1?matches[0].id:'imported-'+(list.length+1);
+  if(seen.has(id))id='imported-'+(list.length+1);while(seen.has(id))id+='-';seen.add(id);
+  list.push({p:{id,name:item,price},n});
+ }
+ if(!name||!date||!list.length||total===null||Math.abs(list.reduce((sum,{p,n})=>sum+p.price*n,0)-total)>0.011)throw Error('ग्राहक का नाम, तारीख या कुल रकम ठीक से नहीं मिली। पूरा बिल पेस्ट करें।');
+ return {key:'',name,phone,date,list};
+}
+function cleanTransferBill(b){
+ // Copy only expected fields; never execute anything from imported text.
+ if(!b||typeof b.name!=='string'||!b.name.trim()||b.name.length>200||typeof b.phone!=='string'||b.phone.length>50||typeof b.date!=='string'||!Number.isFinite(Date.parse(b.date))||!Array.isArray(b.list)||!b.list.length||b.list.length>5000)throw Error('बैकअप में एक बिल सही नहीं है।');
+ const key=typeof b.key==='string'&&b.key.length<200?b.key:'';
+ const date=new Date(b.date).toISOString();
+ const list=b.list.map((x,i)=>{
+  if(!x||!x.p||typeof x.p.name!=='string'||!x.p.name.trim()||x.p.name.length>500||!Number.isFinite(x.p.price)||x.p.price<0||x.p.price>100000000||!Number.isInteger(x.n)||x.n<1||x.n>99999)throw Error('बैकअप में सामान का विवरण सही नहीं है।');
+  return {p:{id:typeof x.p.id==='string'&&x.p.id.length<=500?x.p.id:'imported-'+i,name:x.p.name,price:x.p.price},n:x.n};
+ });
+ const out={key,name:b.name,phone:b.phone,date,list};
+ if(typeof b.updatedAt==='string'&&Number.isFinite(Date.parse(b.updatedAt)))out.updatedAt=new Date(b.updatedAt).toISOString();
+ return out;
+}
+function checkTransfer(){
+ transferReset();const raw=$('transferText').value.trim();
+ if(!raw){transferStatus('पहले बिल का टेक्स्ट पेस्ट करें।');return;}
+ if(raw.length>5000000){transferStatus('बैकअप बहुत बड़ा है। छोटे भागों में बिल ट्रांसफर करें।');return;}
+ try{
+  let data;
+  if(raw.startsWith('{')){
+   const obj=JSON.parse(raw);if(obj.format!=='PES-BILL-BACKUP-1'||!Array.isArray(obj.bills)||!obj.bills.length)throw Error('सही Pundir Bill Backup पेस्ट करें।');
+   data=obj.bills;
+  }else data=[parseLegacyBill(raw)];
+  transferRecords=data.map(cleanTransferBill);transferSnapshot=raw;
+  const prev=$('transferPreview');
+  for(const b of transferRecords.slice(0,10)){
+   const row=node('div','history-line'),info=node('div');info.append(node('b','',b.name),node('div','small',formatBillDate(b.date)+' · '+b.list.length+' प्रोडक्ट'));row.append(info,node('b','',money(historyTotal(b))));prev.append(row);
+  }
+  transferStatus(transferRecords.length+' बिल मिले। नाम, तारीख और कुल रकम जाँच लें।');
+  $('transferSave').classList.remove('hidden');
+ }catch(e){transferStatus(e?.message||'बिल पढ़ा नहीं गया।');}
+}
+function transferFingerprint(b){return JSON.stringify([b.name,b.phone,b.date,b.list.map(({p,n})=>[p.name,p.price,n]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))]);}
+function newTransferKey(){return typeof crypto.randomUUID==='function'?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);}
+function saveTransfer(){
+ if(!transferRecords.length||$('transferText').value.trim()!==transferSnapshot){transferReset();transferStatus('बदलाव के बाद फिर जाँचें।');return;}
+ if(!loadBillHistory()){transferStatus(historyError);return;}
+ const next=[...savedBills],keys=new Set(next.map(x=>x.key)),fingerprints=new Set(next.map(transferFingerprint));let added=0;
+ for(const record of transferRecords){
+  const fp=transferFingerprint(record);if(fingerprints.has(fp))continue;
+  const b={...record};if(!b.key||keys.has(b.key))b.key=newTransferKey();
+  keys.add(b.key);fingerprints.add(fp);next.unshift(b);added++;
+ }
+ if(!added){transferStatus('ये बिल पहले से मौजूद हैं।');return;}
+ if(!confirm(added+' बिल इस फोन के पुराने बिलों में सेव करें?'))return;
+ if(persistBillHistory(next)){transferReset();transferStatus('✓ '+added+' बिल वापस सेव हो गए। वापस जाकर पुराने बिल खोलें।');}
+ else transferStatus('फोन में बिल सेव नहीं हुए।');
+}
+function initTransfer(){
+ $('historyImport').onclick=()=>openTransfer('import');$('historyBackup').onclick=()=>openTransfer('backup');
+ $('transferClose').onclick=closeTransfer;$('historyTransferModal').onclick=e=>{if(e.target===$('historyTransferModal'))closeTransfer();};
+ $('transferText').oninput=()=>{if(transferMode==='import')transferReset();};
+ $('transferCheck').onclick=checkTransfer;$('transferSave').onclick=saveTransfer;
+ $('transferCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('transferText').value);transferStatus('✓ बैकअप कॉपी हुआ। इसे अपनी सुरक्षित जगह पेस्ट करें।');}catch(e){$('transferText').focus();$('transferText').select();transferStatus('पूरा टेक्स्ट चुनकर फोन के Copy विकल्प से कॉपी करें।');}};
+ $('transferShare').onclick=async()=>{try{if(!navigator.share)throw Error('unavailable');await navigator.share({title:'Pundir Electric Store - निजी बिल बैकअप',text:$('transferText').value});}catch(e){if(e.name!=='AbortError')transferStatus('शेयर नहीं हुआ। टेक्स्ट कॉपी करके सुरक्षित रखें।');}};
+}
+
 function initBilling(){
+ initTransfer();
  for(const prefix of ['billCustomer','cartCustomer']){
   $(prefix+'Name').oninput=e=>{customerName=e.target.value;clearBillNotice();renderBillCustomer();};
   $(prefix+'Phone').oninput=e=>{customerPhone=e.target.value;clearBillNotice();renderBillCustomer();};
